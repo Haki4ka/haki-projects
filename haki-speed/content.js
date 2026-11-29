@@ -49,8 +49,8 @@
   .floating.empty { opacity: .55; }
   .head { display:flex; align-items:center; gap:6px; cursor:grab; padding:0 2px 8px; }
   .head:active { cursor:grabbing; }
-  .dot { width:8px; height:8px; border-radius:50%; flex:none;
-    background:linear-gradient(135deg,#a970ff,#4cc9f0); box-shadow:0 0 10px rgba(169,112,255,.7); }
+  .dot { width:12px; height:12px; flex:none; filter:drop-shadow(0 0 7px rgba(169,112,255,.6)); }
+  .dot svg { display:block; width:100%; height:100%; }
   .brand { font-size:9px; font-weight:800; letter-spacing:.14em; color:var(--muted); white-space:nowrap; }
   .mini { margin-left:auto; font-size:11px; font-variant-numeric:tabular-nums; color:#c9a7ff; display:none; }
   .floating.collapsed .mini { display:block; }
@@ -61,7 +61,7 @@
   .body { display:flex; align-items:center; justify-content:center; gap:8px; }
   .round { width:34px; height:34px; flex:none; border:1px solid rgba(169,112,255,.35); border-radius:11px;
     background:rgba(169,112,255,.10); color:var(--fg); font-size:20px; cursor:pointer; transition:.15s; }
-  .round:hover { background:linear-gradient(135deg,#a970ff,#6d28d9); color:#fff; border-color:transparent; transform:translateY(-1px); }
+  .round:hover { background:linear-gradient(135deg,#5b21b6,#7c3aed 55%,#a970ff 85%,#4cc9f0); color:#fff; border-color:transparent; transform:translateY(-1px); }
   .round:active { transform:scale(.94); }
   .value { min-width:74px; text-align:center; font-size:23px; font-weight:750;
     font-variant-numeric:tabular-nums; letter-spacing:-.02em; }
@@ -71,7 +71,7 @@
   .chips button { border:1px solid transparent; border-radius:999px; padding:3px 7px; font-size:10px;
     font-weight:650; background:rgba(127,127,150,.14); color:var(--muted); cursor:pointer; }
   .chips button:hover { color:var(--fg); border-color:rgba(169,112,255,.45); }
-  .chips button.active { background:linear-gradient(135deg,rgba(169,112,255,.95),rgba(109,40,217,.95)); color:#fff; }
+  .chips button.active { background:linear-gradient(135deg,#5b21b6,#7c3aed 55%,#a970ff 85%,#4cc9f0); color:#fff; }
   .foot { display:flex; justify-content:space-between; margin-top:8px; padding-top:7px;
     border-top:1px solid rgba(127,127,150,.16); }
   .foot button { border:0; background:transparent; color:var(--muted); font-size:10px; cursor:pointer; padding:2px 3px; }
@@ -79,10 +79,10 @@
   .floating.collapsed .body, .floating.collapsed .range, .floating.collapsed .chips, .floating.collapsed .foot { display:none; }
   .floating.collapsed { width:auto; min-width:112px; padding:7px 9px; }
 
-  /* Slow colour drift behind the controls, plus a canvas filled with
-     slow-moving liquid ripples. Neither layer can catch a click. */
-  .floating > *, .dock > * { position: relative; z-index: 2; }
-  .floating::before, .dock::before {
+  /* The floating panel keeps a slow colour drift and a liquid canvas.
+     The player bar is flat by design: no glow, no circles, no canvas behind it. */
+  .floating > * { position: relative; z-index: 2; }
+  .floating::before {
     content: ''; position: absolute; inset: -35%; border-radius: inherit;
     pointer-events: none; z-index: 0;
     background:
@@ -92,20 +92,19 @@
     background-size: 180% 180%;
     filter: blur(13px);
     opacity: .5;
-    animation: hakiAurora 15s ease-in-out infinite alternate;
+    animation: hakiAurora 10s ease-in-out infinite alternate;
   }
-  .floating > canvas.liquid, .dock > canvas.liquid {
+  .floating > canvas.liquid {
     position: absolute; inset: 0; z-index: 1; display: block;
     width: 100%; height: 100%; border-radius: inherit; pointer-events: none;
     mix-blend-mode: screen;
   }
-  .floating.light > canvas.liquid, .dock.light > canvas.liquid { mix-blend-mode: multiply; }
-  .floating.no-ambient::before, .dock.no-ambient::before,
-  .floating.no-ambient > canvas.liquid, .dock.no-ambient > canvas.liquid { display: none; }
+  .floating.light > canvas.liquid { mix-blend-mode: multiply; }
+  .floating.no-ambient::before, .floating.no-ambient > canvas.liquid { display: none; }
   @keyframes hakiAurora {
-    0%   { transform: translate3d(-6%, -4%, 0) scale(1);    background-position: 0% 20%;  opacity: .40; }
-    50%  { transform: translate3d(4%,  3%, 0) scale(1.12); background-position: 70% 80%; opacity: .70; }
-    100% { transform: translate3d(-2%, 6%, 0) scale(1.04); background-position: 100% 40%; opacity: .46; }
+    0%   { transform: translate3d(-7%, -5%, 0) scale(1);    background-position: 0% 20%;  opacity: .38; }
+    50%  { transform: translate3d(5%,  4%, 0) scale(1.14); background-position: 70% 80%; opacity: .72; }
+    100% { transform: translate3d(-3%, 7%, 0) scale(1.05); background-position: 100% 40%; opacity: .44; }
   }
 
   /* Flat player bar: visible only while the pointer is over the video. */
@@ -116,10 +115,8 @@
     height: 32px; padding: 4px 5px; border-radius: 11px;
     background:
       linear-gradient(135deg, rgba(38,24,64,var(--hs-dock-alpha,.88)), rgba(10,8,18,var(--hs-dock-alpha,.92)));
-    border: 1px solid rgba(169,112,255,.34);
-    box-shadow: 0 10px 30px rgba(0,0,0,.52),
-                inset 0 1px 0 rgba(255,255,255,.09),
-                0 0 20px rgba(169,112,255,.14);
+    border: 1px solid rgba(169,112,255,.26);
+    box-shadow: none;
     backdrop-filter: blur(18px) saturate(165%); -webkit-backdrop-filter: blur(18px) saturate(165%);
     color: var(--dock-fg);
     font: 600 11px/1 Inter, "Segoe UI", system-ui, sans-serif;
@@ -131,27 +128,43 @@
   .dock.light { --dock-fg: #201a2e;
     background: linear-gradient(135deg, rgba(244,238,255,var(--hs-dock-alpha,.93)), rgba(255,255,255,var(--hs-dock-alpha,.92)));
     border-color: rgba(109,40,217,.28);
-    box-shadow: 0 10px 28px rgba(28,14,60,.18), inset 0 1px 0 rgba(255,255,255,.9); }
+    box-shadow: none; }
   .dock button { width: 23px; height: 23px; flex: none; display: grid; place-items: center;
     border: 1px solid rgba(169,112,255,.20); border-radius: 7px;
     background: rgba(169,112,255,.11); color: inherit;
     font: 600 14px/1 Inter, "Segoe UI", sans-serif; cursor: pointer; padding: 0;
     transition: background .14s ease, color .14s ease, transform .12s ease; }
   .dock.light button { border-color: rgba(109,40,217,.18); background: rgba(109,40,217,.07); }
-  .dock button:hover { background: linear-gradient(135deg,#a970ff,#6d28d9); color:#fff;
+  .dock button:hover { background: linear-gradient(135deg,#5b21b6,#7c3aed 55%,#a970ff 85%,#4cc9f0); color:#fff;
     border-color: transparent; transform: translateY(-1px); }
   .dock button:active { transform: scale(.93); }
   .dock button.gear { font-size: 12px; opacity: .78; }
   .dock .dval { min-width: 48px; text-align: center; font-size: 11px; font-weight: 750;
     font-variant-numeric: tabular-nums; letter-spacing: -.01em;
-    color: #d9c2ff; text-shadow: 0 0 12px rgba(169,112,255,.45); }
-  .dock.light .dval { color: #5b21b6; text-shadow: none; }
+    color: #d9c2ff; }
+  .dock.light .dval { color: #5b21b6; }
   `;
 
   const FLOAT_HTML = `
   <canvas class="liquid"></canvas>
   <div class="head">
-    <span class="dot"></span>
+    <span class="dot" aria-hidden="true">
+      <svg viewBox="0 0 128 128">
+        <defs>
+          <linearGradient id="hakiMark" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#5b21b6"/><stop offset=".5" stop-color="#7c3aed"/>
+            <stop offset=".86" stop-color="#a970ff"/><stop offset="1" stop-color="#4cc9f0"/>
+          </linearGradient>
+          <linearGradient id="hakiRim" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#6d28d9"/><stop offset=".8" stop-color="#a970ff"/><stop offset="1" stop-color="#4cc9f0"/>
+          </linearGradient>
+        </defs>
+        <rect x="4" y="4" width="120" height="120" rx="24" fill="#0b0b11" stroke="url(#hakiRim)" stroke-width="3"/>
+        <path d="M42 44 L66 64 L42 84 Z" fill="url(#hakiMark)"/>
+        <path d="M74 44 L98 64 L74 84 Z" fill="url(#hakiMark)"/>
+        <text x="101" y="43" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="26" font-weight="800" fill="#4cc9f0">4</text>
+      </svg>
+    </span>
     <span class="brand">HAKI SPEED</span>
     <span class="mini" id="mini">1.00×</span>
     <button class="icon" data-act="collapse" title="Collapse">⌄</button>
@@ -174,7 +187,6 @@
   `;
 
   const DOCK_HTML = `
-  <canvas class="liquid"></canvas>
   <button data-dock="minus" title="Slower">−</button>
   <span class="dval" id="dval">1.00×</span>
   <button data-dock="plus" title="Faster">+</button>
@@ -267,12 +279,11 @@
     bindFloating();
     bindDock();
     bindLiquid(floating);
-    bindLiquid(dock);
   }
 
-  // The panel is treated as a shallow body of liquid. Two very slow pools keep
-  // breathing inside it; moving the pointer leaves a wake of soft ripples that
-  // expand and dissolve over roughly 1.5 s instead of a hard cursor glow.
+  // The panel is a shallow body of liquid. Two pools breathe inside it; the
+  // pointer leaves only a light wake — half as often and half as strong as
+  // before — while each wave opens and drifts a little more briskly.
   function bindLiquid(el) {
     const canvas = el.querySelector('canvas.liquid');
     if (!canvas || !canvas.getContext) return;
@@ -317,22 +328,23 @@
 
       // Liquid body: broad, barely visible pools sliding under the controls.
       const reach = Math.max(w, h) * 0.9;
-      pool(w * (0.30 + 0.14 * Math.sin(seconds * 0.21)),
-           h * (0.42 + 0.24 * Math.cos(seconds * 0.17)),
-           reach, '169,112,255', 0.09 + 0.025 * Math.sin(seconds * 0.33));
-      pool(w * (0.72 + 0.12 * Math.cos(seconds * 0.16)),
-           h * (0.56 + 0.22 * Math.sin(seconds * 0.25)),
-           reach * 0.9, '76,201,240', 0.075 + 0.025 * Math.cos(seconds * 0.29));
+      pool(w * (0.30 + 0.14 * Math.sin(seconds * 0.28)),
+           h * (0.42 + 0.24 * Math.cos(seconds * 0.24)),
+           reach, '169,112,255', 0.09 + 0.025 * Math.sin(seconds * 0.42));
+      pool(w * (0.72 + 0.12 * Math.cos(seconds * 0.22)),
+           h * (0.56 + 0.22 * Math.sin(seconds * 0.32)),
+           reach * 0.9, '76,201,240', 0.075 + 0.025 * Math.cos(seconds * 0.38));
 
       // The wake: each ripple grows slowly, drifts and fades like a wave.
       ripples = ripples.filter(function (rp) {
         const age = ts - rp.born;
         if (age > rp.life) return false;
         const k = age / rp.life;
-        const ease = 1 - Math.pow(1 - k, 2);
-        const radius = 18 + ease * reach * 1.15;
-        const drift = Math.sin(seconds * 0.8 + rp.phase) * 7 * k;
-        const alpha = (1 - k) * (1 - k) * 0.26;
+        const ease = 1 - Math.pow(1 - k, 3);
+        const shimmer = 1 + 0.06 * Math.sin(seconds * 2.6 + rp.phase) * (1 - k);
+        const radius = (14 + ease * reach * 1.35) * shimmer;
+        const drift = Math.sin(seconds * 1.35 + rp.phase) * 10 * k;
+        const alpha = (1 - k) * (1 - k) * 0.13;
         pool(rp.x + drift, rp.y + drift * 0.45, radius, '169,112,255', alpha);
         pool(rp.x - drift, rp.y - drift * 0.35, radius * 0.72, '76,201,240', alpha * 0.7);
         return true;
@@ -352,10 +364,10 @@
       const p = { x: e.clientX - r.left, y: e.clientY - r.top };
       const now = performance.now();
       const previous = track.pt;
-      const moved = !previous || Math.abs(p.x - previous.x) + Math.abs(p.y - previous.y) > 9;
-      if (moved && (!track.at || now - track.at > 32)) {
-        ripples.push({ x: p.x, y: p.y, born: now, life: 1500, phase: Math.random() * 6.28 });
-        if (ripples.length > 20) ripples.shift();
+      const moved = !previous || Math.abs(p.x - previous.x) + Math.abs(p.y - previous.y) > 18;
+      if (moved && (!track.at || now - track.at > 64)) {
+        ripples.push({ x: p.x, y: p.y, born: now, life: 1300, phase: Math.random() * 6.28 });
+        if (ripples.length > 10) ripples.shift();
         track.at = now;
         track.pt = p;
       }

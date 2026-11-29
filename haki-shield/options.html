@@ -6,71 +6,105 @@
   <title>Haki Shield — Settings</title>
   <link rel="stylesheet" href="popup.css">
   <style>
-    body { width: 620px; max-width: 100%; margin: 0 auto; padding-bottom: 28px; user-select: text; }
-    .title { padding: 24px 18px 4px; }
-    .title h1 { margin: 0; font-size: 20px; }
-    .title p { margin: 5px 0 0; color: #8d8d99; font-size: 12px; }
-    .card { margin: 14px 18px 0; padding: 14px; }
-    .card h2 { margin: 0 0 10px; font-size: 13px; color: #d9c2ff; }
-    .row { border-radius: 8px; }
+    body {
+      width: 620px; max-width: 100%; margin: 0 auto; padding: 0 0 34px;
+      user-select: text;
+      background: radial-gradient(900px 480px at 12% -10%, rgba(109,40,217,.26), transparent 70%), var(--bg);
+      min-height: 100vh;
+    }
+    .top {
+      display: flex; align-items: center; gap: 14px;
+      padding: 26px 18px 18px; border-bottom: 1px solid var(--line);
+    }
+    .top .mark { width: 42px; height: 42px; flex: 0 0 42px; filter: drop-shadow(0 8px 20px rgba(109,40,217,.45)); }
+    .top h1 { margin: 0; font-size: 22px; letter-spacing: -.02em; font-weight: 650; color: var(--fg); }
+    .top p { margin: 2px 0 0; color: var(--muted); font-size: 12px; }
+    .ver { margin-left: auto; font-size: 11px; color: #d5c2ff; background: rgba(109,40,217,.18); border: 1px solid var(--line-strong); border-radius: 6px; padding: 4px 8px; }
+    .content { padding: 0 18px; }
+    .card { margin: 16px 0 0; padding: 16px; border-radius: 14px; }
+    .card h2 { margin: 0 0 10px; font-size: 13px; color: #d5c2ff; }
+    .row { border-radius: 8px; border-bottom: 0; margin-top: 4px; }
     .add { display: flex; gap: 8px; margin-top: 10px; }
     .add input {
       flex: 1; padding: 9px 10px; border-radius: 8px; outline: none;
-      border: 1px solid #2a2a32; background: #08080b; color: #eee; font: 12px "Segoe UI", sans-serif;
+      border: 1px solid var(--line); background: var(--bg); color: var(--fg); font: 12px Inter, "Segoe UI", sans-serif;
     }
-    .add input:focus { border-color: #6d28d9; }
+    .add input:focus { border-color: var(--accent); }
     .add button {
-      padding: 9px 14px; border-radius: 8px; cursor: pointer; border: 1px solid #5b3a91;
-      background: linear-gradient(135deg, #a970ff, #6d28d9); color: #fff; font: 600 12px "Segoe UI", sans-serif;
+      padding: 9px 14px; border-radius: 8px; cursor: pointer; border: 1px solid var(--line-strong);
+      background: var(--grad); color: #fff; font: 600 12px Inter, "Segoe UI", sans-serif;
     }
     ul { list-style: none; margin: 10px 0 0; padding: 0; }
     li {
       display: flex; justify-content: space-between; align-items: center;
-      padding: 8px 10px; margin-top: 6px; border: 1px solid #222; border-radius: 8px;
-      background: #0a0a0d; font-size: 12px;
+      padding: 8px 10px; margin-top: 6px; border: 1px solid var(--line); border-radius: 8px;
+      background: var(--card2); font-size: 12px; color: var(--fg);
     }
-    li button { border: 0; background: transparent; color: #ff8080; cursor: pointer; font-size: 12px; }
-    .hint { color: #7f7f8b; font-size: 11px; margin-top: 8px; }
-    .hint a { color: #b98cff; text-decoration: none; border-bottom: 1px dotted #6d28d9; }
-    .hint a:hover { color: #d9c2ff; }
+    li button { border: 0; background: transparent; color: #ff9b9b; cursor: pointer; font-size: 12px; }
+    .hint { color: var(--muted); font-size: 11px; margin-top: 8px; }
+    .hint a { color: var(--accent); text-decoration: none; border-bottom: 1px dotted var(--accent-deep); }
+    .hint a:hover { color: #e5d2ff; }
     .counter { color: #fff; font-weight: 700; }
     .error { color: #ff9b9b; }
   </style>
 </head>
 <body>
-  <div class="title">
-    <h1>Haki Shield</h1>
-    <p>Settings are saved on this device only.</p>
+  <div class="top">
+    <span class="mark brand-mark" aria-hidden="true">
+      <svg viewBox="0 0 128 128" role="img" aria-label="Haki H4 — official brand mark">
+        <defs>
+          <linearGradient id="hakiBrandGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#5b21b6"/><stop offset=".5" stop-color="#7c3aed"/>
+            <stop offset=".86" stop-color="#a970ff"/><stop offset="1" stop-color="#4cc9f0"/>
+          </linearGradient>
+          <linearGradient id="hakiBrandRim" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#6d28d9"/><stop offset=".8" stop-color="#a970ff"/><stop offset="1" stop-color="#4cc9f0"/>
+          </linearGradient>
+        </defs>
+        <rect x="4" y="4" width="120" height="120" rx="24" fill="#0b0b11" stroke="url(#hakiBrandRim)" stroke-width="3"/>
+        <rect x="31" y="31" width="14" height="66" rx="4" fill="url(#hakiBrandGrad)"/>
+        <rect x="83" y="31" width="14" height="66" rx="4" fill="url(#hakiBrandGrad)"/>
+        <rect x="45" y="57" width="38" height="14" rx="4" fill="url(#hakiBrandGrad)"/>
+        <text x="101" y="47" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="28" font-weight="800" fill="#4cc9f0">4</text>
+      </svg>
+    </span>
+    <div>
+      <h1>Haki Shield</h1>
+      <p>Settings are saved on this device only.</p>
+    </div>
+    <span class="ver">v1.9.6</span>
   </div>
 
-  <section class="card">
-    <h2>Protection</h2>
-    <button class="row" data-toggle="enabled"><span class="txt"><b>Master switch</b><small>Everything on / off</small></span><span class="switch"></span></button>
-    <button class="row" data-toggle="networkAds"><span class="txt"><b>Network ads</b><small>Block ad and tracker requests</small></span><span class="switch"></span></button>
-    <button class="row" data-toggle="universal"><span class="txt"><b>Universal ads</b><small>Public EasyList data on ordinary websites; Twitch, TradingView, YouTube and Kleinanzeigen are excluded</small></span><span class="switch"></span></button>
-    <button class="row" data-toggle="videoAds"><span class="txt"><b>Video ads</b><small>Remove Twitch in-stream ads</small></span><span class="switch"></span></button>
-    <button class="row" data-toggle="banners"><span class="txt"><b>Banners</b><small>Hide ad blocks on pages</small></span><span class="switch"></span></button>
-  </section>
+  <div class="content">
+    <section class="card">
+      <h2>Protection</h2>
+      <button class="row" data-toggle="enabled"><span class="txt"><b>Master switch</b><small>Everything on / off</small></span><span class="switch"></span></button>
+      <button class="row" data-toggle="networkAds"><span class="txt"><b>Network ads</b><small>Block ad and tracker requests</small></span><span class="switch"></span></button>
+      <button class="row" data-toggle="universal"><span class="txt"><b>Universal ads</b><small>Public EasyList data on ordinary websites; Twitch, TradingView, YouTube and Kleinanzeigen are excluded</small></span><span class="switch"></span></button>
+      <button class="row" data-toggle="videoAds"><span class="txt"><b>Video ads</b><small>Remove Twitch in-stream ads</small></span><span class="switch"></span></button>
+      <button class="row" data-toggle="banners"><span class="txt"><b>Banners</b><small>Hide ad blocks on pages</small></span><span class="switch"></span></button>
+    </section>
 
-  <section class="card">
-    <h2>Sites where protection is off</h2>
-    <div class="add"><input id="siteInput" placeholder="example.com" autocomplete="off"><button id="addSite">Add site</button></div>
-    <ul id="siteList"></ul>
-    <p class="hint">Use a domain without https://. Subdomains are included automatically.</p>
-  </section>
+    <section class="card">
+      <h2>Sites where protection is off</h2>
+      <div class="add"><input id="siteInput" placeholder="example.com" autocomplete="off"><button id="addSite">Add site</button></div>
+      <ul id="siteList"></ul>
+      <p class="hint">Use a domain without https://. Subdomains are included automatically.</p>
+    </section>
 
-  <section class="card">
-    <h2>About the universal list</h2>
-    <p class="hint">Converted at build time from EasyList under CC BY-SA 3.0. Attribution: “The EasyList authors (easylist.to/)”. Full details: <a href="THIRD-PARTY.md">THIRD-PARTY.md</a></p>
-  </section>
+    <section class="card">
+      <h2>About the universal list</h2>
+      <p class="hint">Converted at build time from EasyList under CC BY-SA 3.0. Attribution: “The EasyList authors (easylist.to/)”. Full details: <a href="THIRD-PARTY.md">THIRD-PARTY.md</a></p>
+    </section>
 
-  <section class="card">
-    <h2>Statistics</h2>
-    <p class="hint">Requests blocked (saved): <span class="counter" id="blocked">0</span></p>
-    <p class="hint">Active filter sets: <span class="counter" id="rulesets">—</span></p>
-    <p class="hint error" id="rulesetError" hidden></p>
-    <p class="hint">Version 1.9.2 — made by Haki.</p>
-  </section>
+    <section class="card">
+      <h2>Statistics</h2>
+      <p class="hint">Requests blocked (saved): <span class="counter" id="blocked">0</span></p>
+      <p class="hint">Active filter sets: <span class="counter" id="rulesets">—</span></p>
+      <p class="hint error" id="rulesetError" hidden></p>
+      <p class="hint">Version 1.9.6 — made by Haki.</p>
+    </section>
+  </div>
   <script src="options.js"></script>
 </body>
 </html>

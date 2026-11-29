@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Haki Speed",
   "short_name": "Haki Speed",
-  "version": "1.4.0",
+  "version": "1.4.1",
   "description": "A modern playback speed panel with a discreet player bar for every HTML5 video on the page.",
   "permissions": ["storage", "tabs", "scripting"],
   "host_permissions": ["<all_urls>"],

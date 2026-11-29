@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Haki Shield — Ad Blocker",
   "short_name": "Haki Shield",
-  "version": "1.9.2",
+  "version": "1.9.6",
   "description": "Ad blocker for Chromium-based browsers: network rules, EasyList layer, video ads and Twitch streams.",
   "permissions": [
     "declarativeNetRequest",
@@ -64,11 +64,15 @@
     "default_title": "Haki Shield — Ad Blocker",
     "default_popup": "popup.html",
     "default_icon": {
+      "16": "icon16.png",
+      "32": "icon32.png",
       "48": "icon48.png",
       "128": "icon128.png"
     }
   },
   "icons": {
+    "16": "icon16.png",
+    "32": "icon32.png",
     "48": "icon48.png",
     "128": "icon128.png"
   },

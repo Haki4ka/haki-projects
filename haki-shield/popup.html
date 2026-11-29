@@ -9,7 +9,24 @@
 <body>
   <header>
     <div class="brand">
-      <span class="mark">H</span>
+      <span class="mark brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 128 128" role="img" aria-label="Haki H4 — official brand mark">
+          <defs>
+            <linearGradient id="hakiBrandGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#5b21b6"/><stop offset=".5" stop-color="#7c3aed"/>
+              <stop offset=".86" stop-color="#a970ff"/><stop offset="1" stop-color="#4cc9f0"/>
+            </linearGradient>
+            <linearGradient id="hakiBrandRim" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#6d28d9"/><stop offset=".8" stop-color="#a970ff"/><stop offset="1" stop-color="#4cc9f0"/>
+            </linearGradient>
+          </defs>
+          <rect x="4" y="4" width="120" height="120" rx="24" fill="#0b0b11" stroke="url(#hakiBrandRim)" stroke-width="3"/>
+          <rect x="31" y="31" width="14" height="66" rx="4" fill="url(#hakiBrandGrad)"/>
+          <rect x="83" y="31" width="14" height="66" rx="4" fill="url(#hakiBrandGrad)"/>
+          <rect x="45" y="57" width="38" height="14" rx="4" fill="url(#hakiBrandGrad)"/>
+          <text x="101" y="47" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="28" font-weight="800" fill="#4cc9f0">4</text>
+        </svg>
+      </span>
       <div class="brand-text"><strong>Haki Shield</strong><small>Ad Blocker</small></div>
     </div>
     <span class="status" id="status">ON</span>
@@ -56,7 +73,7 @@
     <button class="settings" id="openSettings">Open settings <span>→</span></button>
   </main>
 
-  <footer>Made by Haki <span>•</span> v1.9.2</footer>
+  <footer>Made by Haki <span>•</span> v1.9.6</footer>
   <script src="popup.js"></script>
 </body>
 </html>

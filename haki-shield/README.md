@@ -1,13 +1,15 @@
 # Haki Shield
 
-Ad blocker for Chromium-based browsers. Built and tested in Brave. Version **1.9.2**.
+Ad blocker for Chromium-based browsers. Built and tested in Brave. Version **1.9.6**.
+
+The toolbar icon, popup and settings page now use the shared Haki brand: deep-violet-to-cyan gradient, dark cards and the small H⁴ mark. The shield glyph keeps the blocker identity while sharing the same tile, colours and small `4` as the other projects. Filtering logic is unchanged.
 
 ## What it blocks
 
 - Network ads: 47 hand-written rules in `rules.json`.
 - Web ads: 25,000 host rules in `universal.json`, converted from EasyList with the included converter. Twitch, TradingView, YouTube and Kleinanzeigen are excluded.
 - Video ads: `playerads.json` blocks VAST requests and rejects foreign `video.src` swaps after a normal source has loaded.
-- Twitch stream ads: hooks the blob worker, removes stitched ad segments and shortens pre-roll metadata.
+- Twitch stream ads: hooks the blob worker, removes stitched ad segments, shortens pre-roll metadata and answers client-side (CSAI) ad decisions with an empty ad list.
 - Banners: high-precision CSS for Twitch and TradingView.
 
 `remote_control.php` is never blocked. It is part of Twitch stream control.

@@ -1,5 +1,22 @@
 # Changelog
 
+## 1.9.6
+- The popup and settings headers now use the approved H4 brand mark, matching the shared Haki identity. The pinned toolbar icon stays the shield mark.
+- The 9222 debug profile now attaches Haki Shield automatically on startup, together with the OLED extensions.
+- No filtering rules, network hooks, cosmetic selectors or storage logic changed.
+
+## 1.9.5
+- Shared Haki brand applied: new shield-and-H⁴ toolbar icon (16/32/48/128), popup and settings page restyled with the common tokens from Haki Speed and Haki OLED Switcher.
+- No filtering rules, network hooks, cosmetic selectors or storage logic changed.
+
+## 1.9.4
+- Twitch display ads are now hidden cosmetically: `stream-display-ad` and `squeezeback` frames, plus the ad-break overlay/label, are forced off. They are separate from HLS/CSAI ads, so the existing stub and fast startup are unchanged.
+- No network rules, token rewrites or worker hooks were changed.
+
+## 1.9.3
+- Twitch client-side ad insertion (CSAI) is handled on the main thread: `edge.ads.twitch.tv` ad decisions return `200 OK []` instead of a real ad list. No waiting for a pending ad break and no change to stream startup time.
+- The CSAI ad-break overlay is hidden cosmetically. HLS timing and playlist hooks are unchanged.
+
 ## 1.9.2
 - Block counters are now saved in local extension storage, so per-site and total counts survive a browser restart. No URLs or history are stored.
 - The options page label no longer says "this session".

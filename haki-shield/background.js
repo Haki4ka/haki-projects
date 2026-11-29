@@ -1,4 +1,4 @@
-/* Haki Shield v1.9.2 — ad blocker.
+/* Haki Shield v1.9.6 — ad blocker.
    Local logic only; no foreign extension code is used. */
 
 const DEFAULTS = {

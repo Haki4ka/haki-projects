@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.4.1
+
+- Shared Haki brand: new double-arrow H⁴ icon (16/32/48/128), settings-page logo and small mark in the floating panel.
+- Liquid effect polished: pointer wake is triggered half as often and drawn at half strength; waves open and drift faster with a light shimmer.
+- Player bar cleaned up: ambient canvas, radial glow, outer shadow and digit glow removed, so no faint circles remain around it.
+- No playback logic, hotkey or saved-setting changes.
+
 ## 1.4.0
 
 - Restored the wheel modifier with a Disabled option; recorded hotkeys take priority.

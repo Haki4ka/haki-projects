@@ -1,10 +1,13 @@
-/* Haki Shield — Twitch in-stream ad removal (v1.9.2).
+/* Haki Shield — Twitch in-stream ad removal (v1.9.6).
    Twitch fetches HLS playlists inside a blob Worker,
    so the hook must be installed BEFORE that worker's importScripts() runs.
    Bounded breaks are removed; for pre-rolls the real segment bytes stay intact
    (Twitch decodes them in WASM) but the declared EXTINF/DATERANGE duration is
    compressed to 0.1 s, so the player starts at once instead of waiting 15 s.
-   A null TS remains only as a last-resort fallback for cached ad URLs. */
+   A null TS remains only as a last-resort fallback for cached ad URLs.
+   Client-side ad insertion (CSAI) is decided on the main thread by
+   edge.ads.twitch.tv. That response is stubbed with 200 OK [] so the player
+   never enters the pending-ad-break state and startup stays fast. */
 
 (function () {
   'use strict';
@@ -12,11 +15,27 @@
   var enabled = true;
   var videoEnabled = true;
   var stats = { tokens: 0, backups: 0, backupAttempts: 0, backupFailures: 0, timeouts: 0,
-    playlists: 0, segmentsRemoved: 0, adRequests: 0, workers: 0,
+    playlists: 0, segmentsRemoved: 0, adRequests: 0, csaiAds: 0, workers: 0,
     lastBackupType: null, lastBackupAt: 0 };
   var workers = [];
   var pageAdUris = Object.create(null);
   var pageLiveUri = null;
+  var csaiReportedAt = 0;
+
+  /* CSAI ad decisions are made by a main-thread request to
+     edge.ads.twitch.tv. The HLS hooks cannot see it. Returning 204 or a bare
+     Response() makes Twitch wait for an ad that never arrives, so the stub
+     must be a real data: URL response carrying an empty ad list. */
+  function isCsaiAd(url) {
+    return /^https?:\/\/edge\.ads\.twitch\.tv\//i.test(String(url || ''));
+  }
+  function reportCsaiOnce() {
+    var now = Date.now();
+    if (now - csaiReportedAt > 30000) {
+      csaiReportedAt = now;
+      reportBlocked(1);
+    }
+  }
 
   /* MAIN world cannot call chrome.runtime. bridge.js forwards these to the
      per-site counter in the background service worker. */
@@ -475,6 +494,19 @@
     var patchedFetch = window.fetch;
     var pageCache = Object.create(null);
 
+    /* Hide only the CSAI ad-break chrome. Stream UI and chat are untouched. */
+    try {
+      var csaiStyle = document.createElement('style');
+      csaiStyle.id = 'haki-shield-csai-style';
+      csaiStyle.textContent = '[data-a-target="ax-overlay"],' +
+        '[data-a-target="video-ad-label"],' +
+        '[data-test-selector="ad-banner-default-id"],' +
+        'div[class*="stream-display-ad"],' +
+        'div[class*="squeezeback"]' +
+        '{display:none !important;visibility:hidden !important}';
+      (document.head || document.documentElement).appendChild(csaiStyle);
+    } catch (e) { void e; }
+
     function tokenOf(json) {
       if (!json) return null;
       if (json.data && json.data.streamPlaybackAccessToken) return json.data.streamPlaybackAccessToken;
@@ -485,6 +517,14 @@
 
     window.fetch = function (input, init) {
       var url = typeof input === 'string' ? input : (input && input.url) || '';
+
+      if (videoEnabled && isCsaiAd(url)) {
+        stats.csaiAds++;
+        reportCsaiOnce();
+        /* data: URL gives a real Response with populated url/type/redirected,
+           which Twitch's IVS ad consumer accepts. %5B%5D is an empty list. */
+        return patchedFetch.call(this, 'data:application/json,%5B%5D');
+      }
 
       if (videoEnabled && isPageAd(url)) {
         if (pageLiveUri && pageLiveUri !== url) {
@@ -555,9 +595,23 @@
 
     var originalOpen = XMLHttpRequest.prototype.open;
     var originalSend = XMLHttpRequest.prototype.send;
+    var originalSetRequestHeader = XMLHttpRequest.prototype.setRequestHeader;
     XMLHttpRequest.prototype.open = function (method, url) {
       this.__hakiUrl = String(url || '');
+      this.__hakiCsaiStub = false;
+      if (videoEnabled && isCsaiAd(url)) {
+        this.__hakiCsaiStub = true;
+        stats.csaiAds++;
+        reportCsaiOnce();
+        /* Complete naturally with [] (status 200 and a real responseURL). */
+        return originalOpen.call(this, method, 'data:application/json;base64,W10=', true);
+      }
       return originalOpen.apply(this, arguments);
+    };
+    XMLHttpRequest.prototype.setRequestHeader = function () {
+      /* data: URLs reject custom headers; skip them on the stubbed request. */
+      if (this.__hakiCsaiStub) return;
+      return originalSetRequestHeader.apply(this, arguments);
     };
     XMLHttpRequest.prototype.send = function (body) {
       var xhr = this;
@@ -674,7 +728,7 @@
   });
 
   window.__hakiShield = {
-    version: '1.9.2',
+    version: '1.9.6',
     stats: stats,
     cleanHls: cleanHls,
     adUris: pageAdUris,
@@ -684,7 +738,7 @@
     /* Lightweight diagnostics only: no console output, no network calls. */
     diag: function () {
       return {
-        version: '1.9.2',
+        version: '1.9.6',
         enabled: enabled,
         videoEnabled: videoEnabled,
         adUriCount: Object.keys(pageAdUris).length,

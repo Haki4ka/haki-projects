@@ -2,48 +2,85 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Haki OLED — Options</title>
+  <link rel="stylesheet" href="brand.css">
   <style>
-    :root { color-scheme: dark; }
     body {
-      margin: 0; padding: 28px; background: #000; color: #f1f1f1;
-      font: 15px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif;
-      max-width: 620px;
+      margin: 0;
+      padding: 34px 28px 52px;
+      background: radial-gradient(900px 480px at 12% -10%, rgba(109,40,217,.26), transparent 70%), var(--bg);
+      color: var(--fg);
+      font: 500 14px/1.55 Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+      min-height: 100vh;
     }
-    h1 { font-size: 20px; margin: 0 0 18px; }
-    .row {
-      display: flex; align-items: center; gap: 14px;
-      background: #0a0a0a; border: 1px solid #222; border-radius: 10px;
-      padding: 18px 20px;
-    }
-    input[type="checkbox"] { width: 22px; height: 22px; accent-color: #9147ff; cursor: pointer; }
+    main { max-width: 660px; }
+    header { display: flex; align-items: center; gap: 14px; margin-bottom: 24px; }
+    .mark { width: 42px; height: 42px; flex: none; filter: drop-shadow(0 8px 20px rgba(109,40,217,.45)); }
+    h1 { margin: 0; font-size: 22px; letter-spacing: -.02em; font-weight: 650; }
+    header p { margin: 2px 0 0; color: var(--muted); font-size: 12px; }
+    .ver { margin-left: auto; font-size: 11px; color: #d5c2ff; background: rgba(109,40,217,.18); border: 1px solid var(--line-strong); border-radius: 6px; padding: 4px 8px; }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 22px 24px; box-shadow: 0 14px 36px rgba(0,0,0,.35); }
+    .row { display: flex; align-items: center; gap: 14px; }
+    input[type="checkbox"] { width: 22px; height: 22px; accent-color: var(--accent-mid); cursor: pointer; }
     label { cursor: pointer; font-weight: 600; }
-    #state { color: #3ea6ff; }
-    p { color: #b8b8b8; }
-    code { color: #d9d9d9; background: #141414; padding: 2px 5px; border-radius: 4px; }
-    .note { margin-top: 20px; border-left: 3px solid #9147ff; padding-left: 14px; }
+    #state { margin-left: auto; font-size: 12px; color: var(--cyan); }
+    p { color: var(--muted); }
+    .lede { margin: 14px 0 0; }
+    code { color: #d9d9f2; background: var(--card2); border: 1px solid var(--line); padding: 2px 5px; border-radius: 5px; }
+    .note { margin-top: 18px; padding: 16px 18px; border-left: 3px solid var(--accent-mid); border-radius: 0 12px 12px 0; background: rgba(20,20,29,.75); }
+    .note p { margin: 0; }
+    strong { color: var(--fg); }
   </style>
 </head>
 <body>
-  <h1>Haki OLED — Options</h1>
+  <main>
+    <header>
+      <div class="mark brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 128 128">
+          <defs>
+            <linearGradient id="hakiMark" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#5b21b6"/><stop offset=".5" stop-color="#7c3aed"/>
+              <stop offset=".86" stop-color="#a970ff"/><stop offset="1" stop-color="#4cc9f0"/>
+            </linearGradient>
+            <linearGradient id="hakiRim" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#6d28d9"/><stop offset=".8" stop-color="#a970ff"/><stop offset="1" stop-color="#4cc9f0"/>
+            </linearGradient>
+          </defs>
+          <rect x="4" y="4" width="120" height="120" rx="24" fill="#0b0b11" stroke="url(#hakiRim)" stroke-width="3"/>
+          <rect x="31" y="31" width="14" height="66" rx="4" fill="url(#hakiMark)"/>
+          <rect x="83" y="31" width="14" height="66" rx="4" fill="url(#hakiMark)"/>
+          <rect x="45" y="57" width="38" height="14" rx="4" fill="url(#hakiMark)"/>
+          <text x="101" y="47" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="28" font-weight="800" fill="#4cc9f0">4</text>
+        </svg>
+      </div>
+      <div>
+        <h1>Haki OLED</h1>
+        <p>Options — stored locally on this device</p>
+      </div>
+      <span class="ver">v3.4.1</span>
+    </header>
 
-  <div class="row">
-    <input type="checkbox" id="sitesEnabled">
-    <label for="sitesEnabled">Site darkening</label>
-    <span id="state">checking…</span>
-  </div>
+    <section class="card">
+      <div class="row">
+        <input type="checkbox" id="sitesEnabled">
+        <label for="sitesEnabled">Site darkening</label>
+        <span id="state">checking…</span>
+      </div>
+      <p class="lede">When off, websites are left as they are. This does not affect the black browser theme.</p>
+    </section>
 
-  <p>When off, websites are left as they are. This does not affect the black browser theme.</p>
-
-  <p class="note">
-    Main controls are in the compact menu: click the <strong>H</strong> button on the browser toolbar —
-    there are two independent switches (browser theme and site darkening).<br>
-    This page is a secondary option. You can also right-click a page →
-    <em>Haki OLED: disable/enable site darkening</em>, or press <code>Alt+Shift+D</code>.
-    That hotkey now turns <strong>both</strong> themes on together, and pressing it again turns both off.
-    You can change the shortcut in <code>brave://extensions/shortcuts</code>.
-  </p>
-
+    <section class="note">
+      <p>
+        Main controls are in the compact menu: click the <strong>H⁴</strong> button on the browser toolbar —
+        there are two independent switches (browser theme and site darkening).<br>
+        This page is a secondary option. You can also right-click a page →
+        <em>Haki OLED: disable/enable site darkening</em>, or press <code>Alt+Shift+D</code>.
+        That hotkey turns <strong>both</strong> themes on together, and pressing it again turns both off.
+        You can change the shortcut in <code>brave://extensions/shortcuts</code>.
+      </p>
+    </section>
+  </main>
   <script src="options.js"></script>
 </body>
 </html>

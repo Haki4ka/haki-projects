@@ -1,6 +1,8 @@
 # Haki Speed
 
-Playback speed controller for HTML5 video. Standalone Manifest V3 extension: it does not depend on or modify other extensions. Built and tested in Brave. Version **1.4.0**.
+Playback speed controller for HTML5 video. Standalone Manifest V3 extension: it does not depend on or modify other extensions. Built and tested in Brave. Version **1.4.1**.
+
+The toolbar icon, settings page and the small mark inside the floating panel now use the shared Haki brand: deep-violet-to-cyan gradient, dark tile and the small `4`. The liquid effect reacts to the pointer half as often and half as strongly, but each wave moves a little more briskly. The player bar is flat: no glow, no canvas and no soft circles around it. Playback logic, hotkeys and saved settings are unchanged.
 
 ## Features
 

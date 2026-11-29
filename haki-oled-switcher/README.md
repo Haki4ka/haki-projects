@@ -1,6 +1,8 @@
 # Haki OLED Switcher
 
-Version 3.4.0. One toolbar button controls a pure-black browser theme and site darkening independently. Built and tested in Brave.
+Version 3.4.1. One toolbar button controls a pure-black browser theme and site darkening independently. Built and tested in Brave.
+
+The toolbar icon, popup and options page now use the shared Haki brand: deep-violet-to-cyan gradient, dark cards and the small H⁴ mark. The day/night glyph keeps the OLED identity while sharing the same tile, colours and small `4` as the other projects.
 
 ## Features
 

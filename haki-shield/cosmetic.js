@@ -1,4 +1,4 @@
-/* Haki Shield v1.9.2 — banner hiding. All CSS is local. */
+/* Haki Shield v1.9.6 — banner hiding. All CSS is local. */
 
 (function () {
   'use strict';
@@ -29,6 +29,14 @@
     'html body .js-main-page-promo, html body .tv-header-promo-backdrop { display:none !important; }'
   ].join('\n');
 
+  /* v1.9.6 — Twitch display ads are separate from HLS/CSAI ads. The ad frame
+     uses stream-display-ad/squeezeback classes; hide only those blocks. */
+  var TWITCH_CSS = [
+    'html body div[class*="stream-display-ad"] { display:none !important; visibility:hidden !important; }',
+    'html body div[class*="squeezeback"] { display:none !important; visibility:hidden !important; }',
+    'html body [data-a-target="ax-overlay"], html body [data-a-target="video-ad-label"], html body [data-test-selector="ad-banner-default-id"] { display:none !important; visibility:hidden !important; }'
+  ].join('\n');
+
   var on = true;
 
   function apply() {
@@ -37,8 +45,10 @@
       if (old) return;
       var style = document.createElement('style');
       style.id = STYLE_ID;
-      var tv = /(^|\.)tradingview\.com$/.test(location.hostname.toLowerCase());
-      style.textContent = CSS + (tv ? '\n' + TV_CSS : '');
+      var host = location.hostname.toLowerCase();
+      var tv = /(^|\.)tradingview\.com$/.test(host);
+      var twitch = /(^|\.)twitch\.tv$/.test(host);
+      style.textContent = CSS + (tv ? '\n' + TV_CSS : '') + (twitch ? '\n' + TWITCH_CSS : '');
       (document.head || document.documentElement).appendChild(style);
     } else if (old && old.parentNode) {
       old.parentNode.removeChild(old);

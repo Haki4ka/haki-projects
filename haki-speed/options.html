@@ -8,9 +8,25 @@
 </head>
 <body>
   <header class="top">
-    <span class="logo"></span>
+    <span class="logo" aria-hidden="true">
+      <svg viewBox="0 0 128 128">
+        <defs>
+          <linearGradient id="hakiMark" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#5b21b6"/><stop offset=".5" stop-color="#7c3aed"/>
+            <stop offset=".86" stop-color="#a970ff"/><stop offset="1" stop-color="#4cc9f0"/>
+          </linearGradient>
+          <linearGradient id="hakiRim" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#6d28d9"/><stop offset=".8" stop-color="#a970ff"/><stop offset="1" stop-color="#4cc9f0"/>
+          </linearGradient>
+        </defs>
+        <rect x="4" y="4" width="120" height="120" rx="24" fill="#0b0b11" stroke="url(#hakiRim)" stroke-width="3"/>
+        <path d="M42 44 L66 64 L42 84 Z" fill="url(#hakiMark)"/>
+        <path d="M74 44 L98 64 L74 84 Z" fill="url(#hakiMark)"/>
+        <text x="101" y="43" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="26" font-weight="800" fill="#4cc9f0">4</text>
+      </svg>
+    </span>
     <div><h1>Haki Speed</h1><p>Settings are stored locally on this device</p></div>
-    <span class="ver">v1.4.0</span>
+    <span class="ver">v1.4.1</span>
   </header>
   <main>
     <section class="card">

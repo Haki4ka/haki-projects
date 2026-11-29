@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Haki OLED — Sites + Theme",
   "short_name": "Haki OLED",
-  "version": "3.4.0",
+  "version": "3.4.1",
   "description": "One compact menu with two independent switches: deep black browser theme and site darkening. Built for Brave.",
   "permissions": ["management", "storage", "contextMenus"],
   "host_permissions": ["<all_urls>"],
@@ -49,10 +49,16 @@
     "default_title": "Haki OLED — control",
     "default_popup": "popup.html",
     "default_icon": {
-      "48": "icon48.png"
+      "16": "icon16.png",
+      "32": "icon32.png",
+      "48": "icon48.png",
+      "128": "icon128.png"
     }
   },
   "icons": {
+    "16": "icon16.png",
+    "32": "icon32.png",
+    "48": "icon48.png",
     "128": "icon128.png"
   }
 }
